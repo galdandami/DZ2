@@ -3,6 +3,9 @@ using System;
 Task1();
 Task2();
 Task3();
+Task4();
+Task5();
+Task6();
 
 // Задача 1. Тип данных – максимальное значение – минимальное значение
 static void Task1()
@@ -51,4 +54,91 @@ static void Task3()
         else result += c;
     }
     Console.WriteLine($"Результат: {result}");
+}
+
+// Задача 4. Количество вхождений подстроки в строку
+static void Task4()
+{
+    Console.WriteLine("Задача 4. Количество вхождений подстроки");
+    Console.Write("Введите строку: ");
+    string text = Console.ReadLine();
+    Console.Write("Введите подстроку: ");
+    string sub = Console.ReadLine();
+
+    int count = 0;
+    int index = 0;
+    while ((index = text.IndexOf(sub, index)) != -1)
+    {
+        count++;
+        index++;
+    }
+    Console.WriteLine($"Вхождений: {count}");
+}
+
+// Задача 5. Расчёт покупки бутылок виски в Duty Free
+static void Task5()
+{
+    Console.WriteLine("Задача 5. Duty Free");
+    Console.Write("Введите обычную цену бутылки: ");
+    int price = int.Parse(Console.ReadLine());
+    Console.Write("Введите скидку в процентах: ");
+    int discount = int.Parse(Console.ReadLine());
+    Console.Write("Введите стоимость отпуска: ");
+    int holiday = int.Parse(Console.ReadLine());
+
+    int saving = price * discount / 100; // экономия с одной бутылки
+    int bottles = holiday / saving;      // деление целых чисел округляет вниз
+    Console.WriteLine($"Ответ: {bottles} бутылок");
+}
+
+// Задача 6. Студенты, напитки и объём выпитого
+static void Task6()
+{
+    Console.WriteLine("Задача 6. Студенты и напитки");
+
+    Student[] students = new Student[5];
+    students[0] = new Student { Surname = "Иванов", Name = "Иван", Id = 1, Birth = new DateTime(2005, 3, 12), Category = AlcoholCategory.A, Drink = new Drink { Name = "Пиво", Percent = 5 }, Volume = 4.5 };
+    students[1] = new Student { Surname = "Петров", Name = "Пётр", Id = 2, Birth = new DateTime(2004, 7, 25), Category = AlcoholCategory.B, Drink = new Drink { Name = "Вино", Percent = 12 }, Volume = 2.0 };
+    students[2] = new Student { Surname = "Сидоров", Name = "Саша", Id = 3, Birth = new DateTime(2005, 11, 2), Category = AlcoholCategory.C, Drink = new Drink { Name = "Водка", Percent = 40 }, Volume = 0.5 };
+    students[3] = new Student { Surname = "Кузнецов", Name = "Олег", Id = 4, Birth = new DateTime(2004, 1, 30), Category = AlcoholCategory.B, Drink = new Drink { Name = "Виски", Percent = 43 }, Volume = 0.7 };
+    students[4] = new Student { Surname = "Смирнов", Name = "Дима", Id = 5, Birth = new DateTime(2005, 6, 18), Category = AlcoholCategory.D, Drink = new Drink { Name = "Кефир", Percent = 0 }, Volume = 3.0 };
+
+    double totalVolume = 0;
+    double totalAlcohol = 0;
+    foreach (Student s in students)
+    {
+        totalVolume += s.Volume;
+        totalAlcohol += s.Volume * s.Drink.Percent / 100;
+    }
+
+    foreach (Student s in students)
+    {
+        double alcohol = s.Volume * s.Drink.Percent / 100;
+        Console.WriteLine($"{s.Surname} {s.Name} (id {s.Id}, {s.Birth:dd.MM.yyyy}), категория {s.Category}, " +
+            $"напиток: {s.Drink.Name} ({s.Drink.Percent}% спирта), объём: {s.Volume} л");
+        Console.WriteLine($"   от общего объёма жидкости: {s.Volume / totalVolume * 100:F1}%, " +
+            $"от общего объёма алкоголя: {alcohol / totalAlcohol * 100:F1}%");
+    }
+
+    Console.WriteLine($"Общий объём жидкости: {totalVolume} л");
+    Console.WriteLine($"Общий объём алкоголя: {totalAlcohol:F2} л ({totalAlcohol / totalVolume * 100:F1}% спирта)");
+}
+
+enum AlcoholCategory { A, B, C, D }
+
+struct Drink
+{
+    public string Name;
+    public double Percent;
+}
+
+struct Student
+{
+    public string Surname;
+    public string Name;
+    public int Id;
+    public DateTime Birth;
+    public AlcoholCategory Category;
+    public Drink Drink;
+    public double Volume;
 }
