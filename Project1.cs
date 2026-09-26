@@ -1,7 +1,5 @@
 using System;
 
-// Проект 1. Работа «Типы данных»: переменные всех основных типов
-
 sbyte numberSByte = -100;
 byte numberByte = 255;
 short numberShort = -30000;
