@@ -1,7 +1,5 @@
 using System;
 
-// Проект 3. Задачи 1-6
-
 Task1();
 Task2();
 Task3();
