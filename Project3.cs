@@ -113,15 +113,13 @@ static void Task6()
 
     foreach (Student s in students)
     {
-        double alcohol = s.Volume * s.Drink.Percent / 100;
-        Console.WriteLine($"{s.Surname} {s.Name} (id {s.Id}, {s.Birth:dd.MM.yyyy}), категория {s.Category}, " +
-            $"напиток: {s.Drink.Name} ({s.Drink.Percent}% спирта), объём: {s.Volume} л");
-        Console.WriteLine($"   от общего объёма жидкости: {s.Volume / totalVolume * 100:F1}%, " +
-            $"от общего объёма алкоголя: {alcohol / totalAlcohol * 100:F1}%");
+        double liquidShare = s.Volume / totalVolume * 100;
+        double alcoholShare = s.Volume * s.Drink.Percent / 100 / totalAlcohol * 100;
+        Console.WriteLine($"{s.Surname} {s.Name} (id {s.Id}, {s.Birth:dd.MM.yyyy}), категория {s.Category}, {s.Drink.Name} ({s.Drink.Percent}%), выпил {s.Volume} л");
+        Console.WriteLine($"   жидкости: {liquidShare:F1}%, алкоголя: {alcoholShare:F1}%");
     }
 
-    Console.WriteLine($"Общий объём жидкости: {totalVolume} л");
-    Console.WriteLine($"Общий объём алкоголя: {totalAlcohol:F2} л ({totalAlcohol / totalVolume * 100:F1}% спирта)");
+    Console.WriteLine($"Всего жидкости: {totalVolume:F1} л, всего алкоголя: {totalAlcohol:F2} л ({totalAlcohol / totalVolume * 100:F1}% спирта)");
 }
 
 enum AlcoholCategory { A, B, C, D }
